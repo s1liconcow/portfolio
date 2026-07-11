@@ -26,15 +26,14 @@ export function HomeCTA() {
 
           <div className="col-span-12 md:col-span-9 lg:col-span-10">
             <h2 className="font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] tracking-tight">
-              Have a hard problem?
+              Want to compare notes?
               <br />
               <span className="italic text-oxblood-light">Let’s talk.</span>
             </h2>
 
             <p className="mt-6 max-w-[54ch] text-[17px] text-paper/80">
-              I take on a small number of engagements each quarter — usually two
-              to six weeks — with teams who are serious about shipping and
-              honest about where they’re stuck.
+              For questions about the work, speaking, or professional
+              correspondence, email is the best way to reach me.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -51,7 +50,7 @@ export function HomeCTA() {
                 href="/consulting"
                 className="text-[13px] font-mono uppercase tracking-[0.14em] text-signal hover:text-paper-light link-draw"
               >
-                See what I offer
+                Explore consulting
               </Link>
             </div>
           </div>

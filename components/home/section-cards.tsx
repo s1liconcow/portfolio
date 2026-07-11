@@ -25,7 +25,7 @@ const sections = [
   {
     n: "III",
     title: "Consulting",
-    kicker: "Work with me",
+    kicker: "Advisory work",
     desc: "Reliability reviews, platform architecture, and AI systems that hold up under traffic.",
     href: "/consulting",
     glyph: (

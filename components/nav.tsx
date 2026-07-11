@@ -48,8 +48,7 @@ export function Nav() {
           <span>Systems &amp; Software</span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="status-dot animate-pulse-dot" aria-hidden />
-          <span>Accepting work — Q3 2026</span>
+          <span>Los Angeles · California</span>
         </div>
       </div>
 

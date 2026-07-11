@@ -11,11 +11,11 @@ type Entry = {
 const experience: Entry[] = [
   {
     range: "2026 —",
-    role: "Independent",
+    role: "Security Engineer",
     org: "Building & advising",
     detail:
-      "Building JustAuth, RepoGauge, and ClawFS in the open. Taking on a small number of consulting engagements per quarter on authorization, reliability, service mesh, and agentic AI infrastructure.",
-    tags: ["AuthZ", "AI Eng.", "SRE"],
+      "Full time gig.  Taking on a small number of consulting engagements per quarter on security, reliability, service mesh, and agentic AI infrastructure.",
+    tags: ["Security", "AI Eng.", "SRE"],
   },
   {
     range: "— March 2026",

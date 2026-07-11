@@ -47,8 +47,7 @@ export function HomeHero() {
           transition={{ duration: 0.8, ease: easeOut }}
           className="hidden sm:flex items-center gap-3"
         >
-          <span className="status-dot animate-pulse-dot" />
-          <span>Open to consulting — Q3 2026</span>
+          <span>Systems · Security · Reliability</span>
         </motion.span>
       </div>
 
@@ -120,7 +119,7 @@ export function HomeHero() {
                     href="/consulting"
                     className="group relative inline-flex items-center gap-2 bg-ink text-paper-light px-5 py-3 text-[13px] font-mono uppercase tracking-[0.14em] overflow-hidden transition-colors duration-300 hover:bg-oxblood"
                   >
-                    <span className="relative z-10">Hire me</span>
+                    <span className="relative z-10">Consulting</span>
                     <span className="relative z-10 transition-transform duration-300 group-hover:translate-x-1">
                       →
                     </span>

@@ -26,17 +26,16 @@ export default function ConsultingPage() {
         }
         subtitle={
           <>
-            I work with a small number of teams each quarter on the
-            infrastructure problems that matter most — reliability, scale,
-            platform design, and increasingly, the engineering behind serious AI
-            systems.
+            Selected advisory work on infrastructure problems that matter —
+            reliability, security, platform design, and the engineering behind
+            serious AI systems.
           </>
         }
         meta={[
-          { label: "Availability", value: "Q3 · Q4 2026" },
-          { label: "Engagement", value: "2–8 weeks" },
-          { label: "Remote", value: "EU · US hours" },
-          { label: "Equity", value: "Considered" },
+          { label: "Focus", value: "Infrastructure · AI" },
+          { label: "Scope", value: "Advisory · Delivery" },
+          { label: "Teams", value: "Startup · Enterprise" },
+          { label: "Method", value: "Hands-on" },
         ]}
       />
 
