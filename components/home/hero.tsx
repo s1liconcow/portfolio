@@ -10,7 +10,7 @@ export function HomeHero() {
         <div className="intro">
           <p className="flex items-center gap-2 sm:gap-2.5 font-mono text-[clamp(9px,2.85vw,12px)] font-medium uppercase tracking-[0.12em] sm:text-xs">
             <Sun />
-            Software engineer <span className="text-ink-faint">/</span> Los
+            Security engineer <span className="text-ink-faint">/</span> Los
             Angeles, CA
           </p>
           <h1 className="byline font-display">
@@ -20,8 +20,8 @@ export function HomeHero() {
             </span>
           </h1>
           <p className="summary text-ink-muted">
-            I build storage systems and tools for coding agents. Previously, I
-            was a tech lead on Google’s Access SRE team.
+            I work on access control and build tools for coding agents.
+            Previously, I was a tech lead on Google’s Access SRE team.
           </p>
           <div className="mt-7 flex items-center gap-4 min-[360px]:gap-7 text-[15px] font-medium md:mt-8 md:gap-8">
             <a

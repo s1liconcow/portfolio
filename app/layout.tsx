@@ -24,14 +24,15 @@ const mono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
+const title = "David Challoner | Security Engineer";
 const description =
-  "David Challoner is a software engineer in Los Angeles building storage systems and tools for coding agents. Former Google SRE and author of the Eliminating Toil chapter in The Site Reliability Workbook.";
+  "David Challoner is a security engineer in Los Angeles. His work spans access control, storage systems, and tools for coding agents.";
 
 export const metadata: Metadata = {
-  title: "David Challoner | Software Engineer",
+  title,
   description,
   openGraph: {
-    title: "David Challoner",
+    title,
     description,
     type: "website",
   },

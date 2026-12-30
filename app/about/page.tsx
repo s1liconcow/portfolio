@@ -22,7 +22,7 @@ export default function AboutPage() {
         }
         subtitle={
           <>
-            I’m a software engineer in Los Angeles. I’ve worked on authorization
+            I’m a security engineer in Los Angeles. I’ve worked on authorization
             and reliability at Google and contributed to two books on running
             large systems. These days I’m interested in how teams build and test
             software with coding agents.
