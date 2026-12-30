@@ -8,7 +8,7 @@ import { CaseStudies } from "@/components/consulting/case-studies";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Consulting — David Challoner",
+  title: "Consulting | David Challoner",
 };
 
 export default function ConsultingPage() {
@@ -16,7 +16,6 @@ export default function ConsultingPage() {
     <div className="pb-24">
       <PageHero
         eyebrow="Consulting"
-        number="III"
         title={
           <>
             Hard problems,

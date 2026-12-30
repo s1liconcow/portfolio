@@ -2,165 +2,87 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { cn } from "@/lib/cn";
+import { useRef, useState } from "react";
+import { Arrow } from "./icons";
 
-const LINKS = [
-  { href: "/", label: "Index", n: "I" },
-  { href: "/about", label: "About", n: "II" },
-  { href: "/consulting", label: "Consulting", n: "III" },
-  { href: "/projects", label: "Projects", n: "IV" },
-  { href: "/articles", label: "Articles", n: "V" },
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Projects" },
+  { href: "/articles", label: "Articles" },
+  { href: "/about", label: "About" },
+  { href: "/consulting", label: "Consulting" },
 ];
 
 export function Nav() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   return (
     <header
-      className={cn(
-        "sticky top-0 z-50 transition-all duration-500",
-        scrolled
-          ? "backdrop-blur-md bg-paper/70 border-b border-ink-rule/50"
-          : "bg-transparent",
-      )}
+      className="sticky top-0 z-50 border-b border-ink-softrule bg-paper/95 backdrop-blur-md"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
     >
-      {/* Folio micro-row */}
-      <div className="hidden md:flex edge items-center justify-between pt-3 pb-1 text-[10.5px] font-mono uppercase tracking-[0.18em] text-ink-muted">
-        <div className="flex items-center gap-5">
-          <span className="tabular">Fol. MMXXVI</span>
-          <span className="text-ink-faint">·</span>
-          <span>Issue 01</span>
-          <span className="text-ink-faint">·</span>
-          <span>Systems &amp; Software</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <span>Los Angeles · California</span>
-        </div>
-      </div>
-
-      {/* Main nav row */}
-      <div className="edge flex items-center justify-between py-4 md:py-5">
-        <Link href="/" className="group flex items-baseline gap-3">
-          <span className="font-display italic text-[26px] md:text-[30px] leading-none tracking-tight">
-            D.<span className="text-oxblood">Challoner</span>
-          </span>
-        </Link>
-
-        <nav className="hidden md:flex items-center gap-1">
-          {LINKS.map((l) => {
-            const active =
-              l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
-            return (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={cn(
-                  "group relative px-3 py-1.5 text-[13.5px] transition-colors duration-300",
-                  active ? "text-ink" : "text-ink-muted hover:text-ink",
-                )}
-              >
-                <span className="font-mono text-[10px] text-ink-faint mr-1.5 tabular">
-                  {l.n}
-                </span>
-                {l.label}
-                <span
-                  className={cn(
-                    "absolute left-3 right-3 bottom-0.5 h-px origin-left bg-oxblood transition-transform duration-500",
-                    active
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100",
-                  )}
-                />
-              </Link>
-            );
-          })}
-          <a
-            href="mailto:hello@challoner.dev"
-            className="ml-4 px-3 py-1.5 text-[13px] font-mono uppercase tracking-[0.14em] border border-ink text-ink hover:bg-ink hover:text-paper-light transition-colors duration-300"
-          >
-            Get in touch
-          </a>
-        </nav>
-
-        <button
-          aria-label="Menu"
-          onClick={() => setOpen((o) => !o)}
-          className="md:hidden relative w-8 h-8 flex items-center justify-center border border-ink-rule"
+      <div className="edge flex h-[70px] items-center justify-between md:grid md:h-[82px] md:grid-cols-[1fr_auto_1fr]">
+        <Link
+          href="/"
+          aria-label="David Challoner, home"
+          onClick={() => setOpen(false)}
+          className="justify-self-start font-display text-[36px] font-medium leading-none tracking-[-0.095em] md:text-[40px]"
         >
-          <span
-            className={cn(
-              "absolute w-4 h-px bg-ink transition-transform duration-300",
-              open ? "rotate-45" : "-translate-y-1",
-            )}
-          />
-          <span
-            className={cn(
-              "absolute w-4 h-px bg-ink transition-all duration-300",
-              open ? "opacity-0" : "opacity-100",
-            )}
-          />
-          <span
-            className={cn(
-              "absolute w-4 h-px bg-ink transition-transform duration-300",
-              open ? "-rotate-45" : "translate-y-1",
-            )}
-          />
-        </button>
-      </div>
-
-      {/* Mobile nav */}
-      <div
-        className={cn(
-          "md:hidden edge overflow-hidden transition-all duration-500 ease-out",
-          open ? "max-h-[500px] pb-6" : "max-h-0",
-        )}
-      >
-        <div className="rule-soft my-2" />
-        <div className="flex flex-col divide-y divide-ink-softrule">
-          {LINKS.map((l) => {
-            const active =
-              l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
-            return (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={cn(
-                  "py-3 flex items-baseline gap-3",
-                  active ? "text-ink" : "text-ink-muted",
-                )}
-              >
-                <span className="font-mono text-[10px] text-ink-faint w-4 tabular">
-                  {l.n}
-                </span>
-                <span className="font-display text-xl">{l.label}</span>
-              </Link>
-            );
-          })}
-          <a
-            href="mailto:hello@challoner.dev"
-            className="py-3 flex items-baseline gap-3 text-oxblood"
+          DC<span className="text-vermilion">.</span>
+        </Link>
+        <button
+          ref={menuButton}
+          type="button"
+          aria-expanded={open}
+          aria-controls="navigation"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen(!open)}
+          className="order-last -mr-2 flex size-11 items-center justify-center md:hidden"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="size-6"
+            stroke="currentColor"
+            strokeWidth="1.6"
           >
-            <span className="font-mono text-[10px] text-ink-faint w-4">@</span>
-            <span className="font-display italic text-xl">Say hello</span>
-          </a>
-        </div>
+            <path d={open ? "M4 4l16 16M4 20 20 4" : "M1 8h22M1 16h22"} />
+          </svg>
+        </button>
+        <nav
+          id="navigation"
+          aria-label="Main"
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col items-start gap-2 border-b border-ink-softrule bg-paper px-[var(--page-x)] py-5 md:static md:flex md:flex-row md:items-center md:gap-[clamp(1.3rem,3vw,2.75rem)] md:border-0 md:bg-transparent md:p-0`}
+        >
+          {links.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+              onClick={() => setOpen(false)}
+              className="relative py-2 text-[17px] font-medium transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-vermilion after:opacity-0 hover:text-oxblood aria-[current]:after:opacity-100 md:text-[15px]"
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <a
+          href="mailto:hello@challoner.dev"
+          className="ml-auto mr-4 inline-flex items-center gap-3 rounded-[5px] border border-ink px-3 py-2 text-[13px] font-medium transition-colors hover:bg-ink hover:text-paper md:mr-0 md:px-4 md:py-2.5 md:text-sm"
+        >
+          Get in touch <Arrow className="size-4 -rotate-45" />
+        </a>
       </div>
-
-      <div className="rule-hair opacity-50" />
     </header>
   );
 }

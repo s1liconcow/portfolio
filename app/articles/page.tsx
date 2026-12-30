@@ -4,7 +4,7 @@ import { ArticleFeatured } from "@/components/articles/featured";
 import { Reveal } from "@/components/reveal";
 
 export const metadata = {
-  title: "Articles — David Challoner",
+  title: "Articles | David Challoner",
 };
 
 export default function ArticlesPage() {
@@ -12,7 +12,6 @@ export default function ArticlesPage() {
     <div className="pb-24">
       <PageHero
         eyebrow="Articles"
-        number="V"
         title={
           <>
             Writing about the

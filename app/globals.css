@@ -4,24 +4,17 @@
 
 /* ── Design tokens ───────────────────────────────────────── */
 :root {
-  --paper: #ece4d0;
-  --paper-light: #f2ecdb;
-  --paper-deep: #e3d9bf;
-  --ink: #16130c;
-  --ink-muted: #5a5444;
-  --ink-faint: #8a8270;
-  --rule: #b9b09a;
-  --softrule: #cec4ac;
-  --oxblood: #a8391f;
-  --oxblood-dark: #7a2815;
-  --signal: #d9cfb4;
-
-  --grid: 8px;
-  --gutter: clamp(1rem, 3vw, 2.25rem);
-  --page-x: clamp(1.25rem, 5vw, 5rem);
+  --paper: theme("colors.paper.DEFAULT");
+  --paper-light: theme("colors.paper.light");
+  --ink: theme("colors.ink.DEFAULT");
+  --ink-muted: theme("colors.ink.muted");
+  --ink-faint: theme("colors.ink.faint");
+  --softrule: theme("colors.ink.softrule");
+  --oxblood: theme("colors.oxblood.DEFAULT");
+  --oxblood-dark: theme("colors.oxblood.dark");
+  --page-x: max(6.8vw, (100vw - 1260px) / 2);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
   color-scheme: light;
 }
@@ -32,7 +25,18 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     font-feature-settings: "ss01", "ss02", "kern";
-    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--oxblood);
+    outline-offset: 5px;
   }
 
   body {
@@ -42,7 +46,7 @@
     font-size: 15px;
     line-height: 1.55;
     font-variation-settings: "opsz" 14;
-    overflow-x: hidden;
+    overflow-wrap: break-word;
   }
 
   ::selection {
@@ -76,11 +80,11 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    color: var(--ink);
+    text-wrap: balance;
   }
 
   p {
-    hyphens: auto;
+    text-wrap: pretty;
   }
 
   a {
@@ -90,18 +94,6 @@
 }
 
 /* ── Utilities ───────────────────────────────────────────── */
-
-.rule-hair {
-  background: var(--rule);
-  height: 1px;
-  width: 100%;
-}
-
-.rule-soft {
-  background: var(--softrule);
-  height: 1px;
-  width: 100%;
-}
 
 /* Editorial small caps label */
 .label {
@@ -203,64 +195,9 @@
   inset: 0;
   pointer-events: none;
   z-index: 90;
-  opacity: 0.09;
+  opacity: 0.045;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.07 0 0 0 0.8 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
-/* Paper fibers (more subtle, layered) */
-.fibers::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 89;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='f'><feTurbulence type='turbulence' baseFrequency='0.022' numOctaves='2'/><feDisplacementMap in='SourceGraphic' scale='2'/></filter><rect width='100%' height='100%' fill='%23a8391f' filter='url(%23f)'/></svg>");
-  mix-blend-mode: multiply;
-}
-
-/* Registration mark */
-.reg-mark {
-  width: 18px;
-  height: 18px;
-  position: relative;
-}
-.reg-mark::before,
-.reg-mark::after {
-  content: "";
-  position: absolute;
-  background: var(--ink-faint);
-}
-.reg-mark::before {
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  transform: translateX(-50%);
-}
-.reg-mark::after {
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 1px;
-  transform: translateY(-50%);
-}
-.reg-mark span {
-  position: absolute;
-  inset: 3px;
-  border: 1px solid var(--ink-faint);
-  border-radius: 50%;
-}
-
-/* Status dot */
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--oxblood);
-  box-shadow: 0 0 0 3px rgba(168, 57, 31, 0.14);
-  display: inline-block;
 }
 
 /* Columned figure captions */
@@ -270,18 +207,6 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-faint);
-}
-
-/* Ascii box border for cards */
-.card {
-  background: var(--paper-light);
-  border: 1px solid var(--softrule);
-  transition:
-    border-color 0.35s var(--ease-out),
-    transform 0.5s var(--ease-out);
-}
-.card:hover {
-  border-color: var(--ink-muted);
 }
 
 /* Diagonal hatch fill */
@@ -295,31 +220,84 @@
   );
 }
 
-/* Hidden scrollbar on marquee container */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  scrollbar-width: none;
-}
-
-/* Subtle page-entrance */
-.fade-up {
-  animation: fade-up 0.9s var(--ease-out) both;
-}
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* Spacer elements */
 .edge {
   padding-left: var(--page-x);
   padding-right: var(--page-x);
+}
+
+/* Let the white sky take on the color of the paper. */
+.masthead {
+  background-color: var(--paper);
+}
+.intro {
+  padding-block: clamp(3.25rem, 4.2vw, 4.25rem) clamp(3.5rem, 5vw, 5rem);
+}
+.byline {
+  margin: 1.5rem 0 1.75rem -0.04em;
+  font-size: clamp(5.4rem, 9vw, 8.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.052em;
+}
+.summary {
+  max-width: min(42vw, 31rem);
+  font-size: clamp(1.0625rem, 1.36vw, 1.25rem);
+  line-height: 1.52;
+}
+.skyline {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  right: 0;
+  width: min(64%, 1050px);
+  height: auto;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(to right, transparent 3%, black 23%);
+}
+@media (min-width: 1700px) {
+  .skyline {
+    right: calc((100% - 1700px) / 2);
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 20%,
+      black 91%,
+      transparent
+    );
+  }
+}
+@media (max-width: 1023px) {
+  .summary {
+    max-width: 45vw;
+  }
+  .byline {
+    font-size: 9.7vw;
+  }
+  .skyline {
+    right: -8%;
+    width: 66%;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --page-x: max(1.25rem, 6vw);
+  }
+  .intro {
+    padding-block: 2.75rem 0;
+  }
+  .byline {
+    margin-block: 1.25rem 1.5rem;
+    font-size: min(20.5vw, 6.5rem);
+  }
+  .summary {
+    max-width: 29rem;
+  }
+  .skyline {
+    position: relative;
+    right: auto;
+    width: 110%;
+    max-width: none;
+    margin: 0 0 0 -10%;
+    mask-image: none;
+  }
 }

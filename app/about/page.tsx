@@ -1,10 +1,12 @@
+import Link from "next/link";
+import { intentCheck, memento, projectUrl } from "@/lib/projects";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { Portrait } from "@/components/about/portrait";
 import { CV } from "@/components/about/cv";
 
 export const metadata = {
-  title: "About — David Challoner",
+  title: "About | David Challoner",
 };
 
 export default function AboutPage() {
@@ -12,26 +14,24 @@ export default function AboutPage() {
     <div className="pb-24">
       <PageHero
         eyebrow="About"
-        number="II"
         title={
           <>
-            A short account of <span className="italic">the person</span> on the
-            other end of the email.
+            David <span className="italic">Challoner</span>
+            <span className="text-vermilion">.</span>
           </>
         }
         subtitle={
           <>
-            Engineer, manager, dad, builder. Spent the last stretch a Staff
-            Engineer and Uber Tech Lead at Google. Chapter author of The Site
-            Reliability Workbook and Building Secure and Reliable Systems. Now
-            independent and exploring how to make autonomous agentic engineering
-            reliable.
+            I’m a software engineer in Los Angeles. I’ve worked on authorization
+            and reliability at Google and contributed to two books on running
+            large systems. These days I’m interested in how teams build and test
+            software with coding agents.
           </>
         }
         meta={[
           { label: "Based in", value: "Los Angeles" },
-          { label: "Status", value: "Independent · 2026" },
-          { label: "From", value: "Google - 2017" },
+          { label: "Role", value: "Security engineer" },
+          { label: "Previously", value: "Google SRE" },
           { label: "Focus", value: "AuthZ · AI · SRE" },
         ]}
       />
@@ -55,12 +55,9 @@ export default function AboutPage() {
               I spent nearly a decade at Google, including the last five years
               as an SRE “Uber” Tech Lead. My team ran the authorization and
               data-governance systems behind GCP’s Regulated Cloud, as well as
-              the controls that governed privileged access inside Google.
-              Running these large scale systems at this sort of unparalleled
-              scale forces you think carefully about reliability even far out on
-              the tail. This was a great opportunity but after nearly a decade
-              it was time to try different things and I recently stepped out to
-              build independently.
+              the controls that governed privileged access inside Google. At
+              that scale, even a failure that affects a tiny fraction of
+              requests can interrupt a lot of people’s work.
             </p>
             <p className="text-[16.5px] leading-[1.65]">
               Along the way I co-wrote the Anthos Service Mesh adoption story
@@ -71,36 +68,31 @@ export default function AboutPage() {
               including one on path-aware access control.
             </p>
             <p className="text-[16.5px] leading-[1.65]">
-              Now that I’ve left, I’m building a few things in the open:{" "}
+              Two of my recent projects tackle different parts of code review.
+              Before an agent changes a function,{" "}
               <a
-                href="https://justauth.tech"
+                href={projectUrl(memento)}
                 target="_blank"
                 rel="noreferrer"
                 className="link-draw link-ox"
               >
-                JustAuth
-              </a>
-              ,{" "}
+                {memento.name}
+              </a>{" "}
+              can surface the decision that shaped it. Afterward,{" "}
               <a
-                href="https://repogauge.org"
+                href={projectUrl(intentCheck)}
                 target="_blank"
                 rel="noreferrer"
                 className="link-draw link-ox"
               >
-                RepoGauge
-              </a>
-              , and{" "}
-              <a
-                href="https://clawfs.dev"
-                target="_blank"
-                rel="noreferrer"
-                className="link-draw link-ox"
-              >
-                ClawFS
-              </a>
-              . Each one pokes at a different edge of the question: what does
-              infrastructure look like when the primary user is an agent, not a
-              human?
+                {intentCheck.name}
+              </a>{" "}
+              replays the session so a reviewer can see which edits the log
+              accounts for. You can find both in my{" "}
+              <Link href="/projects" className="link-draw link-ox">
+                project archive
+              </Link>
+              .
             </p>
             <p className="text-[16.5px] leading-[1.65]">
               Off the keyboard I’m a dad, archer, hiker, a long-time tinkerer,
@@ -178,7 +170,7 @@ export default function AboutPage() {
                   <span className="font-mono text-[11px] tabular text-oxblood">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="flex-1 rule-soft" />
+                  <span className="flex-1 h-px bg-ink-softrule" />
                 </div>
                 <h3 className="font-display italic text-[26px] leading-[1.1] tracking-tight">
                   {title}
