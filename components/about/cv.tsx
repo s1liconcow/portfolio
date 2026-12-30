@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/reveal";
+import { currentRole } from "@/lib/profile";
 
 type Entry = {
   range: string;
@@ -11,7 +12,7 @@ type Entry = {
 const experience: Entry[] = [
   {
     range: "2026 —",
-    role: "Security Engineer",
+    role: currentRole,
     org: "Building & advising",
     detail:
       "Full time gig.  Taking on a small number of consulting engagements per quarter on security, reliability, service mesh, and agentic AI infrastructure.",

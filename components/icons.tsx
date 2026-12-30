@@ -32,7 +32,7 @@ export function Ridgeline() {
   return (
     <svg
       aria-hidden="true"
-      className="h-[19px] w-6 shrink-0 text-accent"
+      className="h-[19px] w-6 shrink-0 text-ink"
       viewBox="0 0 28 20"
       fill="none"
       stroke="currentColor"
@@ -41,7 +41,7 @@ export function Ridgeline() {
       strokeLinejoin="round"
     >
       <path d="m1.5 17 8-11 4.5 6M10.5 17l8.5-14 7.5 14H1.5" />
-      <path d="m19 8 4.5 9h-7.8z" fill="currentColor" stroke="none" />
+      <path d="m19 8 4.5 9h-7.8z" className="fill-accent" stroke="none" />
     </svg>
   );
 }

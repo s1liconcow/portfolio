@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Geist, JetBrains_Mono } from "next/font/google";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { currentRole } from "@/lib/profile";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -24,9 +25,8 @@ const mono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
-const title = "David Challoner | Security Engineer";
-const description =
-  "David Challoner is a security engineer in Los Angeles. His work spans access control, storage systems, and tools for coding agents.";
+const title = `David Challoner | ${currentRole}`;
+const description = `David Challoner is a ${currentRole.toLowerCase()} in Los Angeles. His work spans access control, storage systems, and tools for coding agents.`;
 
 export const metadata: Metadata = {
   title,

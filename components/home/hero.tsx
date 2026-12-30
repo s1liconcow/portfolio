@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Arrow, GitHubIcon, Ridgeline } from "@/components/icons";
+import { currentRole } from "@/lib/profile";
 import { github } from "@/lib/projects";
 import skyline from "@/assets/los-angeles.webp";
 
@@ -8,13 +9,15 @@ export function HomeHero() {
     <section className="masthead relative isolate overflow-hidden border-b border-ink-rule">
       <div className="edge">
         <div className="intro">
-          <p className="flex items-center gap-2 sm:gap-2.5 font-mono text-[clamp(9px,2.85vw,12px)] font-medium uppercase tracking-[0.12em] sm:text-xs">
+          <p className="flex items-center gap-2 sm:gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] min-[510px]:text-xs">
             <Ridgeline />
-            Security engineer <span className="text-ink-faint">/</span> Los
-            Angeles, CA
+            {currentRole}
+            <span className="hidden items-center gap-2 min-[510px]:inline-flex sm:gap-2.5">
+              <span className="text-ink-faint">/</span> Los Angeles, CA
+            </span>
           </p>
           <h1 className="byline font-display">
-            David <span className="block italic">Challoner</span>
+            David <span className="block italic text-accent">Challoner</span>
           </h1>
           <p className="summary text-ink-muted">
             I work on access control and build tools for coding agents.

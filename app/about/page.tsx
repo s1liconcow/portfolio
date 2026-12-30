@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { currentRole } from "@/lib/profile";
 import { justAuth, memento, projectUrl } from "@/lib/projects";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
@@ -16,20 +17,20 @@ export default function AboutPage() {
         eyebrow="About"
         title={
           <>
-            David <span className="italic">Challoner</span>
+            David <span className="italic text-accent">Challoner</span>
           </>
         }
         subtitle={
           <>
-            I’m a security engineer in Los Angeles. I’ve worked on authorization
-            and reliability at Google and contributed to two books on running
-            large systems. These days I’m interested in how teams build and test
-            software with coding agents.
+            I’m a {currentRole.toLowerCase()} in Los Angeles. I’ve worked on
+            authorization and reliability at Google and contributed to two books
+            on running large systems. These days I’m interested in how teams
+            build and test software with coding agents.
           </>
         }
         meta={[
           { label: "Based in", value: "Los Angeles" },
-          { label: "Role", value: "Security engineer" },
+          { label: "Role", value: currentRole },
           { label: "Previously", value: "Google SRE" },
           { label: "Focus", value: "AuthZ · AI · SRE" },
         ]}

@@ -13,8 +13,7 @@ export const memento = {
   name: "Memento",
   year: 2026,
   category: "Agent tools",
-  summary:
-    "Gives coding agents a shared memory of your code and the decisions behind it.",
+  summary: "SOTA code-search and shared memory for agents",
   detail:
     "One query can trace a function across repositories and bring back the design note that explains why it works that way.",
   tech: ["Rust", "SQLite", "MCP"],
@@ -26,10 +25,9 @@ const s3AppendProxy = {
   name: "S3 Append Proxy",
   year: 2026,
   category: "Infrastructure",
-  summary:
-    "Adds an append operation to S3 so a log can grow without rewriting the whole object.",
+  summary: "Run anything on top of object storage",
   detail:
-    "Rust and Python clients use the same append operation to store an ordered key-value index and persist changed SQLite pages.",
+    "The proxy lets you append to an S3 object without rewriting it. Rust and Python clients use that operation to maintain an ordered key-value index and persist changed SQLite pages.",
   tech: ["Rust", "S3", "SQLite"],
   repo: "s3-append-proxy",
   site: "https://s1liconcow.github.io/s3-append-proxy/",
