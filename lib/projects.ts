@@ -35,19 +35,19 @@ const s3AppendProxy = {
   site: "https://s1liconcow.github.io/s3-append-proxy/",
 } as const satisfies Project;
 
-export const intentCheck = {
-  name: "IntentCheck",
+export const justAuth = {
+  name: "JustAuth",
   year: 2026,
-  category: "Agent tools",
+  category: "Security",
   summary:
-    "Replays a coding agent’s session and flags lines in a pull request that the log can’t explain.",
+    "Checks whether each sensitive action fits the task a person or AI agent is working on.",
   detail:
-    "It starts at the base commit, applies the recorded edits and compares the result with the submitted patch. Reviewers can see exactly where the two differ.",
-  tech: ["Python", "GitHub Actions"],
-  repo: "intentcheck",
+    "It uses identity, device and resource context to allow the action, ask for more information or deny it. An audit log records the decision and why it was made.",
+  tech: ["Authorization", "Audit"],
+  site: "https://justauth.tech",
 } as const satisfies Project;
 
-export const featuredProjects = [memento, s3AppendProxy, intentCheck];
+export const featuredProjects = [memento, s3AppendProxy, justAuth];
 
 export const projects: Project[] = [
   ...featuredProjects,
@@ -110,15 +110,15 @@ export const projects: Project[] = [
     site: "https://clawfs.dev",
   },
   {
-    name: "Just Auth",
+    name: "IntentCheck",
     year: 2026,
-    category: "Security",
+    category: "Agent tools",
     summary:
-      "Checks the business reason behind a privileged data request before granting access.",
+      "Replays a coding agent’s session and flags lines in a pull request that the log can’t explain.",
     detail:
-      "It applies the same checks to people and AI agents and records the decision for auditors. Integrations include AWS, Google Cloud, Snowflake and Okta.",
-    tech: ["Authorization", "Audit"],
-    site: "https://justauth.tech",
+      "It starts at the base commit, applies the recorded edits and compares the result with the submitted patch. Reviewers can see exactly where the two differ.",
+    tech: ["Python", "GitHub Actions"],
+    repo: "intentcheck",
   },
   {
     name: "Access Control Based on Entire Request Path",

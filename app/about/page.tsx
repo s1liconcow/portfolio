@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { intentCheck, memento, projectUrl } from "@/lib/projects";
+import { justAuth, memento, projectUrl } from "@/lib/projects";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { Portrait } from "@/components/about/portrait";
@@ -17,7 +17,6 @@ export default function AboutPage() {
         title={
           <>
             David <span className="italic">Challoner</span>
-            <span className="text-vermilion">.</span>
           </>
         }
         subtitle={
@@ -68,28 +67,30 @@ export default function AboutPage() {
               including one on path-aware access control.
             </p>
             <p className="text-[16.5px] leading-[1.65]">
-              Two of my recent projects tackle different parts of code review.
-              Before an agent changes a function,{" "}
+              A support engineer investigating a billing issue might need to
+              read one invoice. Exporting the entire billing table is a
+              different request.{" "}
+              <a
+                href={projectUrl(justAuth)}
+                target="_blank"
+                rel="noreferrer"
+                className="link-draw link-accent"
+              >
+                {justAuth.name}
+              </a>{" "}
+              checks each action against the task at hand, whether a person or
+              an agent makes the request. With{" "}
               <a
                 href={projectUrl(memento)}
                 target="_blank"
                 rel="noreferrer"
-                className="link-draw link-ox"
+                className="link-draw link-accent"
               >
                 {memento.name}
-              </a>{" "}
-              can surface the decision that shaped it. Afterward,{" "}
-              <a
-                href={projectUrl(intentCheck)}
-                target="_blank"
-                rel="noreferrer"
-                className="link-draw link-ox"
-              >
-                {intentCheck.name}
-              </a>{" "}
-              replays the session so a reviewer can see which edits the log
-              accounts for. You can find both in my{" "}
-              <Link href="/projects" className="link-draw link-ox">
+              </a>
+              , I’m giving coding agents a way to look up the decisions behind
+              the code they change. You can find both in my{" "}
+              <Link href="/projects" className="link-draw link-accent">
                 project archive
               </Link>
               .
@@ -167,7 +168,7 @@ export default function AboutPage() {
             ].map(([title, body], i) => (
               <li key={i} className="bg-paper-light p-8 md:p-10 relative">
                 <div className="flex items-baseline gap-4 mb-4">
-                  <span className="font-mono text-[11px] tabular text-oxblood">
+                  <span className="font-mono text-[11px] tabular text-accent">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="flex-1 h-px bg-ink-softrule" />

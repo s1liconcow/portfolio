@@ -66,7 +66,7 @@ export function CaseStudies() {
                 className="grid grid-cols-12 gap-4 md:gap-8 py-10 border-b border-ink-softrule"
               >
                 <div className="col-span-12 md:col-span-3 lg:col-span-2">
-                  <p className="font-mono text-[11px] tabular text-oxblood">
+                  <p className="font-mono text-[11px] tabular text-accent">
                     Case {String(i + 1).padStart(2, "0")}
                   </p>
                   <p className="mt-2 font-display italic text-[18px] leading-tight">

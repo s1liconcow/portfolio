@@ -78,7 +78,7 @@ export function Engagements() {
               }
             >
               {s.accent && (
-                <span className="absolute -top-3 left-8 bg-oxblood text-paper-light font-mono text-[10px] uppercase tracking-[0.2em] px-2.5 py-1">
+                <span className="absolute -top-3 left-8 bg-accent text-paper-light font-mono text-[10px] uppercase tracking-[0.2em] px-2.5 py-1">
                   Most chosen
                 </span>
               )}
@@ -100,8 +100,8 @@ export function Engagements() {
               <p
                 className={
                   s.accent
-                    ? "mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-oxblood-light"
-                    : "mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-oxblood"
+                    ? "mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-accent-light"
+                    : "mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-accent"
                 }
               >
                 {s.duration}
@@ -144,8 +144,8 @@ export function Engagements() {
                     <span
                       className={
                         s.accent
-                          ? "text-oxblood-light flex-none"
-                          : "text-oxblood flex-none"
+                          ? "text-accent-light flex-none"
+                          : "text-accent flex-none"
                       }
                     >
                       ✓

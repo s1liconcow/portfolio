@@ -19,7 +19,7 @@ export function SelectedProjects() {
         </h2>
         <Link
           href="/projects"
-          className="group inline-flex shrink-0 items-center gap-2 text-sm font-medium transition-colors hover:text-oxblood md:text-[15px]"
+          className="group inline-flex shrink-0 items-center gap-2 text-sm font-medium transition-colors hover:text-accent md:text-[15px]"
         >
           All projects{" "}
           <Arrow className="size-5 transition-transform group-hover:translate-x-1" />
@@ -35,8 +35,8 @@ export function SelectedProjects() {
               className="group flex h-full flex-col rounded-md border border-ink-softrule bg-paper-light/50 p-6 transition-colors hover:border-ink-rule hover:bg-paper-light md:p-5 lg:p-7"
             >
               <div className="mb-6 flex items-start justify-between">
-                <ProjectDiagram repo={project.repo} />
-                <Arrow className="size-6 -rotate-45 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-oxblood" />
+                <ProjectDiagram name={project.name} />
+                <Arrow className="size-6 -rotate-45 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
               </div>
               <h3 className="font-display text-[clamp(1.625rem,2.5vw,2.35rem)] leading-tight tracking-[-0.035em]">
                 {project.name}

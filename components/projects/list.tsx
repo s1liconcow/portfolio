@@ -21,7 +21,7 @@ function ProjectLink({
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="group inline-flex items-center gap-1.5 py-1.5 text-sm font-medium transition-colors hover:text-oxblood"
+      className="group inline-flex items-center gap-1.5 py-1.5 text-sm font-medium transition-colors hover:text-accent"
     >
       {label}
       <span className="sr-only"> for {name}</span>
@@ -49,7 +49,7 @@ export function ProjectList() {
             type="button"
             aria-pressed={filter === active}
             onClick={() => setActive(filter)}
-            className="border-b-2 border-transparent py-2 text-sm font-medium text-ink-muted transition-colors hover:text-oxblood aria-pressed:border-vermilion aria-pressed:text-ink md:text-base"
+            className="border-b-2 border-transparent py-2 text-sm font-medium text-ink-muted transition-colors hover:text-accent aria-pressed:border-accent aria-pressed:text-ink md:text-base"
           >
             {filter}
           </button>
@@ -77,7 +77,7 @@ export function ProjectList() {
                   href={projectUrl(project)}
                   target="_blank"
                   rel="noreferrer"
-                  className="transition-colors hover:text-oxblood"
+                  className="transition-colors hover:text-accent"
                 >
                   {project.name}
                 </a>

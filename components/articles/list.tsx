@@ -83,8 +83,8 @@ const ARTICLES: Article[] = [
 ];
 
 const categoryColor: Record<string, string> = {
-  "AI Eng.": "text-oxblood",
-  AuthZ: "text-oxblood",
+  "AI Eng.": "text-accent",
+  AuthZ: "text-accent",
   "Service Mesh": "text-ink",
   Security: "text-ink",
   SRE: "text-ink",
@@ -136,7 +136,7 @@ export function ArticleList() {
               <div className="col-span-12 md:col-span-8">
                 <h3 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05] tracking-tight">
                   <span className="inline">{a.title}</span>
-                  <span className="inline-block ml-1 text-oxblood translate-x-[-6px] opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-400">
+                  <span className="inline-block ml-1 text-accent translate-x-[-6px] opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-400">
                     →
                   </span>
                 </h3>

@@ -1,4 +1,4 @@
-/* Small diagrams of the code graph, append log and patch review. */
+/* Small diagrams of the code graph, append log and access control. */
 function CodeGraph() {
   const nodes = [
     [9, 35],
@@ -27,8 +27,11 @@ function CodeGraph() {
           />
         </g>
       ))}
-      <circle cx="44" cy="37" r="10" fill="var(--paper-light)" />
-      <circle cx="44" cy="37" r="7" className="fill-vermilion stroke-none" />
+      <path d="m44 25 11 6v12l-11 6-11-6V31z" fill="var(--paper-light)" />
+      <path
+        d="m44 28 8 4.5v9L44 46l-8-4.5v-9z"
+        className="fill-accent stroke-none"
+      />
     </>
   );
 }
@@ -52,31 +55,44 @@ function Storage() {
         cy="18"
         rx="25"
         ry="6.5"
-        className="fill-vermilion stroke-none"
+        className="fill-accent stroke-none"
       />
     </>
   );
 }
 
-function PatchReview() {
+function AccessControl() {
   return (
     <>
-      <path d="M12 14v56h43M17 10v55h43M22 6h34l10 10v44H22ZM56 6v11h10M31 17h13M31 24h22M31 31h24M31 38h12M31 45h15M31 52h9" />
-      <circle cx="60" cy="47" r="17" fill="var(--paper-light)" />
-      <path d="m71 60 11 11 3-3-11-11" fill="currentColor" />
-      <path d="m51 47 6 6 12-13" strokeWidth="4" className="stroke-vermilion" />
+      <path d="M45 5C34 12 24 15 15 16v18c0 18 13 31 30 39 17-8 30-21 30-39V16C66 15 56 12 45 5Z" />
+      <path d="M45 11c-8 5-17 8-25 9v14c0 15 10 26 25 34 15-8 25-19 25-34V20c-8-1-17-4-25-9Z" />
+      <path d="M34 34v-5a11 11 0 0 1 22 0v5M38 34v-5a7 7 0 0 1 14 0v5" />
+      <rect
+        x="29"
+        y="34"
+        width="32"
+        height="21"
+        rx="3"
+        className="fill-accent"
+      />
+      <path
+        d="M43.5 45a3.5 3.5 0 1 1 3 0l1 5h-5z"
+        fill="var(--paper-light)"
+        stroke="none"
+      />
+      <path d="M53 51h5V39" className="stroke-paper-light" opacity=".7" />
     </>
   );
 }
 
 const diagrams = {
-  memento: CodeGraph,
-  "s3-append-proxy": Storage,
-  intentcheck: PatchReview,
+  Memento: CodeGraph,
+  "S3 Append Proxy": Storage,
+  JustAuth: AccessControl,
 };
 
-export function ProjectDiagram({ repo }: { repo: keyof typeof diagrams }) {
-  const Diagram = diagrams[repo];
+export function ProjectDiagram({ name }: { name: keyof typeof diagrams }) {
+  const Diagram = diagrams[name];
   return (
     <svg
       aria-hidden="true"

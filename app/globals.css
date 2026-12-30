@@ -10,8 +10,8 @@
   --ink-muted: theme("colors.ink.muted");
   --ink-faint: theme("colors.ink.faint");
   --softrule: theme("colors.ink.softrule");
-  --oxblood: theme("colors.oxblood.DEFAULT");
-  --oxblood-dark: theme("colors.oxblood.dark");
+  --accent: theme("colors.accent.DEFAULT");
+  --accent-dark: theme("colors.accent.dark");
   --page-x: max(6.8vw, (100vw - 1260px) / 2);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -35,7 +35,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--oxblood);
+    outline: 2px solid var(--accent);
     outline-offset: 5px;
   }
 
@@ -50,7 +50,7 @@
   }
 
   ::selection {
-    background: var(--oxblood);
+    background: var(--accent);
     color: var(--paper-light);
   }
 
@@ -105,7 +105,7 @@
 }
 
 .label-accent {
-  color: var(--oxblood);
+  color: var(--accent);
 }
 
 /* Drop cap for intro paragraphs */
@@ -117,7 +117,7 @@
   line-height: 0.8;
   float: left;
   padding: 0.08em 0.08em 0 0;
-  color: var(--oxblood);
+  color: var(--accent);
   font-variation-settings:
     "opsz" 144,
     "SOFT" 100,
@@ -166,11 +166,11 @@
   }
 }
 
-.link-ox {
-  color: var(--oxblood);
+.link-accent {
+  color: var(--accent);
 }
-.link-ox:hover {
-  color: var(--oxblood-dark);
+.link-accent:hover {
+  color: var(--accent-dark);
 }
 
 /* Tabular numerals for metadata */

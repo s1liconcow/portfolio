@@ -13,11 +13,10 @@ const config: Config = {
           rule: "#b5b3a8",
           softrule: "#d6d4ca",
         },
-        vermilion: "#ed421c",
-        oxblood: {
-          DEFAULT: "#b63416",
-          dark: "#8c2914",
-          light: "#ff8766",
+        accent: {
+          DEFAULT: "#236657",
+          dark: "#164637",
+          light: "#93d1bb",
         },
         signal: { DEFAULT: "#dedcd3", soft: "#f2efe6" },
       },

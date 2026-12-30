@@ -73,7 +73,7 @@ export default function ArticlesPage() {
                   />
                   <button
                     type="submit"
-                    className="self-start group inline-flex items-center gap-2 bg-ink text-paper-light px-6 py-3 text-[13px] font-mono uppercase tracking-[0.14em] hover:bg-oxblood transition-colors duration-300"
+                    className="self-start group inline-flex items-center gap-2 bg-ink text-paper-light px-6 py-3 text-[13px] font-mono uppercase tracking-[0.14em] hover:bg-accent transition-colors duration-300"
                   >
                     Subscribe
                     <span className="group-hover:translate-x-1 transition-transform duration-300">

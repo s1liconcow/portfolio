@@ -190,7 +190,7 @@ export function Pillars() {
               <p className="font-mono text-[11px] text-ink-faint tabular">
                 {p.n}
               </p>
-              <div className="mt-6 w-14 h-14 text-ink-muted group-hover:text-oxblood transition-colors duration-500">
+              <div className="mt-6 w-14 h-14 text-ink-muted group-hover:text-accent transition-colors duration-500">
                 {p.glyph}
               </div>
             </div>
@@ -199,7 +199,7 @@ export function Pillars() {
               <h3 className="font-display text-[clamp(2rem,3.5vw,3rem)] leading-[1.05] tracking-tight">
                 {p.title}
               </h3>
-              <p className="mt-3 font-display italic text-[20px] text-oxblood">
+              <p className="mt-3 font-display italic text-[20px] text-accent">
                 {p.tagline}
               </p>
               <p className="mt-5 max-w-[56ch] text-[16px] text-ink-muted leading-[1.65]">
@@ -215,7 +215,7 @@ export function Pillars() {
                     key={o}
                     className="flex gap-3 text-[14px] text-ink leading-[1.5]"
                   >
-                    <span className="text-oxblood flex-none mt-1.5">—</span>
+                    <span className="text-accent flex-none mt-1.5">—</span>
                     <span>{o}</span>
                   </li>
                 ))}

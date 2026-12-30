@@ -8,20 +8,20 @@ export function Footer() {
       <div className="flex flex-wrap items-center justify-between gap-6 py-10 md:py-12">
         <a
           href="mailto:hello@challoner.dev"
-          className="inline-flex items-center gap-2 font-display text-[clamp(1.5rem,3vw,2.75rem)] tracking-tight hover:text-oxblood"
+          className="inline-flex items-center gap-2 font-display text-[clamp(1.5rem,3vw,2.75rem)] tracking-tight hover:text-accent"
         >
           hello@challoner.dev{" "}
-          <Arrow className="size-6 -rotate-45 text-vermilion" />
+          <Arrow className="size-6 -rotate-45 text-accent" />
         </a>
         <div className="flex flex-wrap items-center gap-6 text-[15px] font-medium">
-          <Link className="hover:text-oxblood" href="/about">
+          <Link className="hover:text-accent" href="/about">
             About
           </Link>
-          <Link className="hover:text-oxblood" href="/consulting">
+          <Link className="hover:text-accent" href="/consulting">
             Consulting
           </Link>
           <a
-            className="inline-flex items-center gap-1 hover:text-oxblood"
+            className="inline-flex items-center gap-1 hover:text-accent"
             href={github}
             target="_blank"
             rel="noreferrer"
@@ -29,7 +29,7 @@ export function Footer() {
             GitHub <Arrow className="size-4 -rotate-45" />
           </a>
           <a
-            className="inline-flex items-center gap-1 hover:text-oxblood"
+            className="inline-flex items-center gap-1 hover:text-accent"
             href="https://www.linkedin.com/in/david-challoner-1b002511/"
             target="_blank"
             rel="noreferrer"

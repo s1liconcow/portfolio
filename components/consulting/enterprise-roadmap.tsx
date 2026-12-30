@@ -146,7 +146,7 @@ export function EnterpriseRoadmap() {
                     <span
                       className={
                         i === tiers.length - 1
-                          ? "relative z-10 flex items-center justify-center w-9 h-9 bg-oxblood text-paper-light font-mono text-[11px] tabular"
+                          ? "relative z-10 flex items-center justify-center w-9 h-9 bg-accent text-paper-light font-mono text-[11px] tabular"
                           : "relative z-10 flex items-center justify-center w-9 h-9 bg-paper-light border border-ink font-mono text-[11px] tabular"
                       }
                     >
@@ -180,7 +180,7 @@ export function EnterpriseRoadmap() {
                     </div>
 
                     {t.note && (
-                      <p className="mt-5 text-[14.5px] text-ink-muted leading-[1.6] max-w-[58ch] border-l border-oxblood pl-4">
+                      <p className="mt-5 text-[14.5px] text-ink-muted leading-[1.6] max-w-[58ch] border-l border-accent pl-4">
                         {t.note}
                       </p>
                     )}
@@ -215,7 +215,7 @@ export function EnterpriseRoadmap() {
                 <h3 className="mt-3 font-display text-[32px] leading-[1] tracking-tight">
                   Insider risk &amp;
                   <br />
-                  <span className="italic text-oxblood-light">
+                  <span className="italic text-accent-light">
                     privileged access
                   </span>
                 </h3>
@@ -233,7 +233,7 @@ export function EnterpriseRoadmap() {
                       className="pt-5 border-t border-signal/20 first:border-t-0 first:pt-0"
                     >
                       <div className="flex items-baseline gap-3">
-                        <span className="font-mono text-[10.5px] tabular text-oxblood-light">
+                        <span className="font-mono text-[10.5px] tabular text-accent-light">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <h4 className="font-display italic text-[18px] leading-[1.2] text-paper-light">
@@ -253,7 +253,7 @@ export function EnterpriseRoadmap() {
                     href="https://justauth.tech"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-oxblood-light hover:text-paper-light transition-colors"
+                    className="text-accent-light hover:text-paper-light transition-colors"
                   >
                     justauth.tech ↗
                   </a>

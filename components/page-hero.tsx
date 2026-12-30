@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Sun } from "./icons";
+import { Ridgeline } from "./icons";
 
 type PageHeroProps = {
   eyebrow: string;
@@ -12,7 +12,7 @@ export function PageHero({ eyebrow, title, subtitle, meta }: PageHeroProps) {
   return (
     <section className="edge py-12 md:py-16">
       <p className="flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-[0.12em]">
-        <Sun /> {eyebrow}
+        <Ridgeline /> {eyebrow}
       </p>
       <h1 className="mt-6 max-w-[22ch] font-display text-display-xl">
         {title}

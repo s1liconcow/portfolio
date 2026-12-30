@@ -16,10 +16,9 @@ export function HomeFeatured() {
             href="https://sre.google/workbook/eliminating-toil/"
             target="_blank"
             rel="noreferrer"
-            className="mt-3 inline-flex items-center gap-2 font-display text-4xl italic tracking-tight hover:text-oxblood"
+            className="mt-3 inline-flex items-center gap-2 font-display text-4xl italic tracking-tight hover:text-accent"
           >
-            Eliminating Toil{" "}
-            <Arrow className="size-6 -rotate-45 text-vermilion" />
+            Eliminating Toil <Arrow className="size-6 -rotate-45 text-accent" />
           </a>
           <p className="mt-4 max-w-[56ch] text-lg leading-relaxed text-ink-muted">
             Which tasks keep coming back, no matter how often you finish them? I
@@ -28,7 +27,7 @@ export function HomeFeatured() {
           </p>
           <Link
             href="/articles"
-            className="mt-7 inline-flex items-center gap-2 font-medium hover:text-oxblood"
+            className="mt-7 inline-flex items-center gap-2 font-medium hover:text-accent"
           >
             All articles <Arrow className="size-5" />
           </Link>

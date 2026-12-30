@@ -58,8 +58,8 @@ export default function ConsultingPage() {
             />
             <p className="label-accent label mb-6">To begin</p>
             <h2 className="font-display text-[clamp(2.5rem,7vw,6rem)] leading-[0.95] tracking-tight">
-              Tell me what’s{" "}
-              <span className="italic text-oxblood">on fire</span>.
+              Tell me what’s <span className="italic text-accent">on fire</span>
+              .
             </h2>
             <p className="mt-6 max-w-[52ch] mx-auto text-[17px] text-ink-muted">
               A single, honest paragraph is all it takes to start. I read every
@@ -68,7 +68,7 @@ export default function ConsultingPage() {
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <a
                 href="mailto:hello@challoner.dev"
-                className="group inline-flex items-center gap-3 bg-ink text-paper-light px-7 py-4 text-[13px] font-mono uppercase tracking-[0.14em] hover:bg-oxblood transition-colors duration-300"
+                className="group inline-flex items-center gap-3 bg-ink text-paper-light px-7 py-4 text-[13px] font-mono uppercase tracking-[0.14em] hover:bg-accent transition-colors duration-300"
               >
                 hello@challoner.dev
                 <span className="group-hover:translate-x-1 transition-transform duration-300">

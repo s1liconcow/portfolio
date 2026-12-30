@@ -36,9 +36,9 @@ export function Nav() {
           href="/"
           aria-label="David Challoner, home"
           onClick={() => setOpen(false)}
-          className="justify-self-start font-display text-[36px] font-medium leading-none tracking-[-0.095em] md:text-[40px]"
+          className="justify-self-start font-display text-[36px] font-medium leading-none tracking-[-0.07em] md:text-[40px]"
         >
-          DC<span className="text-vermilion">.</span>
+          DC
         </Link>
         <button
           ref={menuButton}
@@ -70,7 +70,7 @@ export function Nav() {
               href={href}
               aria-current={pathname === href ? "page" : undefined}
               onClick={() => setOpen(false)}
-              className="relative py-2 text-[17px] font-medium transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-vermilion after:opacity-0 hover:text-oxblood aria-[current]:after:opacity-100 md:text-[15px]"
+              className="relative py-2 text-[17px] font-medium transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-accent after:opacity-0 hover:text-accent aria-[current]:after:opacity-100 md:text-[15px]"
             >
               {label}
             </Link>

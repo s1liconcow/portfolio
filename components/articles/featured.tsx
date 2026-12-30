@@ -21,8 +21,7 @@ export function ArticleFeatured() {
             </p>
             <h2 className="font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] tracking-tight">
               Climbing the{" "}
-              <span className="italic text-oxblood">Agentic Coding</span>{" "}
-              Ladder.
+              <span className="italic text-accent">Agentic Coding</span> Ladder.
             </h2>
             <p className="mt-8 max-w-[64ch] text-[18px] text-ink-muted leading-[1.6]">
               A working field guide to the rungs of autonomous coding: what
